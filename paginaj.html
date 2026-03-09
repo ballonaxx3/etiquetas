@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Completa de JavaScript - ES6+ a 2024</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #fbbf24, #f59e0b, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        /* Navegación */
+        .nav-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 40px;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 50px;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .nav-btn {
+            padding: 8px 20px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: #f59e0b;
+            color: #0f172a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Categorías */
+        .categoria {
+            margin-top: 60px;
+            scroll-margin-top: 100px;
+        }
+
+        .categoria-titulo {
+            font-size: 2rem;
+            color: #fbbf24;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(251, 191, 36, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Tarjetas de contenido */
+        .concepto {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(251, 191, 36, 0.1);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .concepto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(251, 191, 36, 0.3);
+        }
+
+        .concepto h3 {
+            color: #f59e0b;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .descripcion {
+            color: #94a3b8;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        /* Código */
+        pre {
+            background: #0f172a;
+            border: 1px solid rgba(251, 191, 36, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            overflow-x: auto;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            color: #fcd34d;
+            font-size: 0.9rem;
+        }
+
+        .keyword { color: #c084fc; }
+        .function { color: #60a5fa; }
+        .string { color: #a3e635; }
+        .comment { color: #64748b; font-style: italic; }
+        .number { color: #f472b6; }
+        .operator { color: #fbbf24; }
+
+        /* Área de ejemplo interactivo */
+        .ejemplo-area {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 15px;
+            border: 2px dashed rgba(251, 191, 36, 0.2);
+        }
+
+        .ejemplo-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        /* Botones interactivos */
+        .btn-ejemplo {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-ejemplo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+        }
+
+        .output {
+            background: #0f172a;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 0 8px 8px 0;
+            font-family: 'Courier New', monospace;
+            color: #a3e635;
+            min-height: 40px;
+        }
+
+        .input-field {
+            background: #0f172a;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            color: #e2e8f0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Tablas */
+        .tabla-metodos {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .tabla-metodos th,
+        .tabla-metodos td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+        }
+
+        .tabla-metodos th {
+            background: rgba(245, 158, 11, 0.1);
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        .tabla-metodos tr:hover {
+            background: rgba(245, 158, 11, 0.05);
+        }
+
+        /* Grid de ejemplos */
+        .grid-ejemplos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .card-ejemplo {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(251, 191, 36, 0.1);
+        }
+
+        .card-ejemplo h4 {
+            color: #f59e0b;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .categoria-titulo { font-size: 1.5rem; }
+            .nav-categories { 
+                position: relative; 
+                top: 0;
+                border-radius: 12px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+
+        .highlight {
+            background: rgba(245, 158, 11, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #fbbf24;
+        }
+        nav{
+    display:flex;
+    justify-content:center;
+    gap:.5rem;
+    padding:1.2rem 1rem;
+    background:var(--glass-bg);
+    backdrop-filter:var(--blur);
+    border-bottom:1px solid var(--glass-border);
+    border-top:1px solid var(--glass-border);
+    position:sticky;
+    top:0;
+    z-index:100;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:var(--text);
+    text-decoration:none;
+    font-weight:500;
+    padding:.6rem 1.2rem;
+    border-radius:8px;
+    transition:var(--transition);
+}
+
+nav a:hover{
+    background:rgba(255,255,255,0.4);
+    color:var(--accent);
+    transform:translateY(-2px);
+}
+
+nav a.active{
+    background:rgba(255,255,255,0.5);
+    color:var(--accent);
+    font-weight:600;
+}
+    </style>
+</head>
+<body>
+    <nav aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="paginah.html">HTML</a>
+        <a href="paginac.html">CSS</a>
+        <a href="paginaj.html">JavaScript</a>
+    </nav>
+
+    <h1>⚡ Guía Completa de JavaScript</h1>
+    <p class="subtitle">ES6+ hasta 2024: Funciones, métodos y características esenciales</p>
+
+    <nav class="nav-categories">
+        <a href="#variables" class="nav-btn">📦 Variables</a>
+        <a href="#funciones" class="nav-btn">⚙️ Funciones</a>
+        <a href="#strings" class="nav-btn">📝 Strings</a>
+        <a href="#arrays" class="nav-btn">📚 Arrays</a>
+        <a href="#objetos" class="nav-btn">🔍 Objetos</a>
+        <a href="#asincrono" class="nav-btn">⏳ Asíncrono</a>
+        <a href="#clases" class="nav-btn">🏗️ Clases</a>
+        <a href="#dom" class="nav-btn">🌐 DOM</a>
+        <a href="#moderno" class="nav-btn">🚀 Moderno</a>
+    </nav>
+
+    <!-- 1. VARIABLES Y TIPOS DE DATOS -->
+    <section id="variables" class="categoria">
+        <h2 class="categoria-titulo">📦 Variables y Tipos de Datos</h2>
+
+        <div class="concepto">
+            <h3>let, const vs var</h3>
+            <p class="descripcion">
+                <span class="highlight">let</span> y <span class="highlight">const</span> reemplazan a var en ES6+. 
+                Son block-scoped (ámbito de bloque) en lugar de function-scoped. 
+                Usa <span class="highlight">const</span> por defecto, <span class="highlight">let</span> cuando necesites reasignar [^10^][^12^].
+            </p>
+            <pre><code><span class="comment">// ❌ Evita var (function-scoped, hoisting problemático)</span>
+<span class="keyword">var</span> antiguo = <span class="string">"problemas de scope"</span>;
+
+<span class="comment">// ✅ const - no se puede reasignar (pero sí modificar objetos/arrays)</span>
+<span class="keyword">const</span> PI = <span class="number">3.14159</span>;
+<span class="keyword">const</span> usuario = { nombre: <span class="string">"Ana"</span> };
+usuario.nombre = <span class="string">"María"</span>; <span class="comment">// ✅ Permitido</span>
+<span class="comment">// usuario = {};</span> <span class="comment">// ❌ Error: asignación a constante</span>
+
+<span class="comment">// ✅ let - permite reasignación</span>
+<span class="keyword">let</span> contador = <span class="number">0</span>;
+contador = <span class="number">1</span>; <span class="comment">// ✅ Permitido</span>
+
+<span class="comment">// Block scope demostración</span>
+<span class="keyword">if</span> (<span class="keyword">true</span>) {
+    <span class="keyword">let</span> local = <span class="string">"solo existe aquí"</span>;
+    <span class="keyword">const</span> tambienLocal = <span class="string">"yo también"</span>;
+}
+<span class="comment">// console.log(local);</span> <span class="comment">// ❌ ReferenceError</span></code></pre>
+            
+            <div class="ejemplo-area">
+                <div class="ejemplo-label">Prueba el scope</div>
+                <button class="btn-ejemplo" onclick="demoScope()">Ejecutar Demo de Scope</button>
+                <div id="output-scope" class="output">// Haz clic para ver el resultado</div>
+            </div>
+        </div>
+
+        <div class="concepto">
+            <h3>Tipos de Datos Primitivos</h3>
+            <table class="tabla-metodos">
+                <tr>
+                    <th>Tipo</th>
+                    <th>Ejemplo</th>
+                    <th>Descripción</th>
+                </tr>
+                <tr>
+                    <td><code>string</code></td>
+                    <td><code>"Hola", 'Mundo', `Template`</code></td>
+                    <td>Cadenas de texto</td>
+                </tr>
+                <tr>
+                    <td><code>number</code></td>
+                    <td><code>42, 3.14, NaN, Infinity</code></td>
+                    <td>Números (enteros y decimales)</td>
+                </tr>
+                <tr>
+                    <td><code>boolean</code></td>
+                    <td><code>true, false</code></td>
+                    <td>Valores lógicos</td>
+                </tr>
+                <tr>
+                    <td><code>undefined</code></td>
+                    <td><code>undefined</code></td>
+                    <td>Variable declarada sin valor</td>
+                </tr>
+                <tr>
+                    <td><code>null</code></td>
+                    <td><code>null</code></td>
+                    <td>Valor nulo intencional</td>
+                </tr>
+                <tr>
+                    <td><code>symbol</code></td>
+                    <td><code>Symbol('id')</code></td>
+                    <td>Identificador único (ES6)</td>
+                </tr>
+                <tr>
+                    <td><code>bigint</code></td>
+                    <td><code>9007199254740991n</code></td>
+                    <td>Números enteros grandes (ES2020)</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- 2. FUNCIONES -->
+    <section id="funciones" class="categoria">
+        <h2 class="categoria-titulo">⚙️ Funciones y Arrow Functions</h2>
+
+        <div class="concepto">
+            <h3>Declaración de Funciones</h3>
+            <pre><code><span class="comment">// 1. Function Declaration (hoisting disponible)</span>
+<span class="keyword">function</span> <span class="function">saludar</span>(nombre) {
+    <span class="keyword">return</span> <span class="string">`Hola, ${nombre}!`</span>;
+}
+
+<span class="comment">// 2. Function Expression (asignada a variable)</span>
+<span class="keyword">const</span> despedir = <span class="keyword">function</span>(nombre) {
+    <span class="keyword">return</span> <span class="string">`Adiós, ${nombre}`</span>;
+};
+
+<span class="comment">// 3. Arrow Function (ES6+) - más concisa</span>
+<span class="keyword">const</span> duplicar = (num) => num * <span class="number">2</span>;
+
+<span class="comment">// 4. Arrow Function con bloque (múltiples líneas)</span>
+<span class="keyword">const</span> calcular = (a, b) => {
+    <span class="keyword">const</span> suma = a + b;
+    <span class="keyword">return</span> suma * <span class="number">2</span>;
+};
+
+<span class="comment">// 5. Parámetros por defecto (ES6)</span>
+<span class="keyword">function</span> <span class="function">crearUsuario</span>(nombre = <span class="string">"Invitado"</span>, edad = <span class="number">18</span>) {
+    <span class="keyword">return</span> { nombre, edad };
+}</code></pre>
+
+            <div class="ejemplo-area">
+                <div class="ejemplo-label">Prueba las funciones</div>
+                <input type="text" id="input-nombre" class="input-field" placeholder="Tu nombre" value="Developer">
+                <button class="btn-ejemplo" onclick="probarFunciones()">Probar Funciones</button>
+                <div id="output-funciones" class="output"></div>
+            </div>
+        </div>
+
+        <div class="concepto">
+            <h3>Rest y Spread Operators (...)</h3>
+            <p class="descripcion">
+                El operador <span class="highlight">...</span> tiene dos usos: 
+                <strong>Rest</strong> (agrupa argumentos en array) y 
+                <strong>Spread</strong> (expande elementos) [^11^].
+            </p>
+            <pre><code><span class="comment">// REST: Agrupa argumentos en un array</span>
+<span class="keyword">function</span> <span class="function">sumarTodo</span>(...numeros) {
+    <span class="keyword">return</span> numeros.reduce((total, num) => total + num, <span class="number">0</span>);
+}
+sumarTodo(<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>); <span class="comment">// 10</span>
+
+<span class="comment">// SPREAD: Expande arrays/objetos</span>
+<span class="keyword">const</span> numeros = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];
+<span class="keyword">const</span> masNumeros = [<span class="number">0</span>, ...numeros, <span class="number">4</span>, <span class="number">5</span>]; 
+<span class="comment">// [0, 1, 2, 3, 4, 5]</span>
+
+<span class="comment">// Copiar arrays (shallow copy)</span>
+<span class="keyword">const</span> copia = [...numeros];
+
+<span class="comment">// Combinar objetos</span>
+<span class="keyword">const</span> defaults = { tema: <span class="string">"oscuro"</span>, idioma: <span class="string">"es"</span> };
+<span class="keyword">const</span> usuario = { nombre: <span class="string">"Ana"</span> };
+<span class="keyword">const</span> config = { ...defaults, ...usuario }; 
+<span class="comment">// { tema: "oscuro", idioma: "es", nombre: "Ana" }</span></code></pre>
+
+            <div class="ejemplo-area">
+                <div class="ejemplo-label">Calculadora con Rest</div>
+                <button class="btn-ejemplo" onclick="calcularRest(10, 20, 30, 40)">Sumar: 10, 20, 30, 40</button>
+                <button class="btn-ejemplo" onclick="usarSpread()">Probar Spread</button>
+                <div id="output-rest" class="output"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. STRINGS -->
+    <section id="strings" class="categoria">
+        <h2 class="categoria-titulo">📝 Template Literals y Métodos de String</h2>
+
+        <div class="concepto">
+            <h3>Template Literals (``)</h3>
+            <p class="descripcion">
+                Strings con backticks que permiten interpolación de variables y multilínea [^10^][^11^].
+            </p>
+            <pre><code><span class="keyword">const</span> nombre = <span class="string">"Mundo"</span>;
+<span class="keyword">const</span> hora = <span class="number">12</span>;
+
+<span class="comment">// Interpolación con ${}</span>
+<span class="keyword">const</span> saludo = <span class="string">`Hola, ${nombre}!`</span>;
+
+<span class="comment">// Expresiones dentro de ${}</span>
+<span class="keyword">const</span> mensaje = <span class="string">`Son las ${hora}:00. En 2 horas serán las ${hora + 2}:00`</span>;
+
+<span class="comment">// Multilínea sin \n</span>
+<span class="keyword">const</span> html = <span class="string">`
+    &lt;div class="container"&gt;
+        &lt;h1&gt;${saludo}&lt;/h1&gt;
+        &lt;p&gt;Bienvenido&lt;/p&gt;
+    &lt;/div&gt;
+`</span>;
+
+<span class="comment">// Tagged templates (avanzado)</span>
+<span class="keyword">function</span> <span class="function">resaltar</span>(strings, ...valores) {
+    <span class="keyword">return</span> strings.reduce((resultado, str, i) => 
+        resultado + str + (valores[i] ? `<strong>${valores[i]}</strong>` : <span class="string">""</span>), 
+    <span class="string">""</span>);
+}
+<span class="keyword">const</span> texto = resaltar<span class="string">`Hola ${nombre}, son las ${hora}`</span>;</code></pre>
+        </div>
+
+        <div class="concepto">
+            <h3>Métodos de String más Usados (ES6+)</h3>
+            <div class="grid-ejemplos">
+                <div class="card-ejemplo">
+                    <h4>.includes()</h4>
+                    <code>str.includes("buscar")</code>
+                    <p>Retorna booleano si existe</p>
+                </div>
+                <div class="card-ejemplo">
+                    <h4>.startsWith() / .endsWith()</h4>
+                    <code>str.startsWith("H")</code>
+                    <p>Verifica inicio/final</p>
+                </div>
+                <div class="card-ejemplo">
+                    <h4>.repeat()</h4>
+                    <code>"*".repeat(3)</code>
+                    <p>Repite el string</p>
+                </div>
+                <div class="card-ejemplo">
+                    <h4>.padStart() / .padEnd()</h4>
+                    <code>"5".padStart(3, "0")</code>
+                    <p>Rellena hasta longitud</p>
+                </div>
+                <div class="card-ejemplo">
+                    <h4>.trim() / .trimStart()</h4>
+                    <code>"  holo  ".trim()</code>
+                    <p>Elimina espacios</p>
+                </div>
+                <div class="card-ejemplo">
+                    <h4>.replaceAll()</h4>
+                    <code>str.replaceAll("a", "o")</code>
+                    <p>Reemplaza todas (ES2021)</p>
+                </div>
+            </div>
+
+            <div class="ejemplo-area" style="margin-top: 20px;">
+                <div class="ejemplo-label">Probar métodos de String</div>
+                <input type="text" id="input-string" class="input-field" value="  JavaScript es increíble  " style="width: 300px;">
+                <button class="btn-ejemplo" onclick="probarStrings()">Probar Métodos</button>
+                <div id="output-strings" class="output"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ARRAYS -->
+    <section id="arrays" class="categoria">
+        <h2 class="categoria-titulo">📚 Métodos de Arrays (ES6+)</h2>
+
+        <div class="concepto">
+            <h3>Métodos Fundamentales</h3>
+            <pre><code><span class="keyword">const</span> numeros = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>];
+
+<span class="comment">// .map() - Transformar cada elemento</span>
+<span class="keyword">const</span> duplicados = numeros.map(n => n * <span class="number">2</span>);
+<span class="comment">// [2, 4, 6, 8, 10]</span>
+
+<span class="comment">// .filter() - Filtrar elementos</span>
+<span class="keyword">const</span> pares = numeros.filter(n => n % <span class="number">2</span> === <span class="number">0</span>);
+<span class="comment">// [2, 4]</span>
+
+<span class="comment">// .find() - Buscar primer elemento</span>
+<span class="keyword">const</span> encontrado = numeros.find(n => n > <span class="number">3</span>);
+<span class="comment">// 4</span>
+
+<span class="comment">// .some() / .every() - Verificar condiciones</span>
+<span class="keyword">const</span> tienePares = numeros.some(n => n % <span class="number">2</span> === <span class="number">0</span>); <span class="comment">// true</span>
+<span class="keyword">const</span> todosPositivos = numeros.every(n => n > <span class="number">0</span>); <span class="comment">// true</span>
+
+<span class="comment">// .reduce() - Acumular valores</span>
+<span class="keyword">const</span> suma = numeros.reduce((acc, n) => acc + n, <span class="number">0</span>);
+<span class="comment">// 15</span>
+
+<span class="comment">// Encadenamiento (chaining)</span>
+<span class="keyword">const</span> resultado = numeros
+    .filter(n => n % <span class="number">2</span> === <span class="number">0</span>)
+    .map(n => n * <span class="number">2</span>)
+    .reduce((acc, n) => acc + n, <span class="number">0</span>);
+<span class="comment">// 12 (2*2 + 4*2)</span></code></pre>
+
+            <div class="ejemplo-area">
+                <div class="ejemplo-label">Manipulación de Arrays</div>
+                <button class="btn-ejemplo" onclick="demoArrays()">Ejecutar Demo de Arrays</button>
+                <div id="output-arrays" class="output"></div>
+            </div>
+        </div>
+
+        <div class="concepto">
+            <h3>Destructuring de Arrays</h3>
+            <pre><code><span class="keyword">const</span> colores = [<span class="string">"rojo"</span>, <span class="string">"verde"</span>, <span class="string">"azul"</span>, <span class="string">"amarillo"</span>];
+
+<span class="comment">// Extraer valores específicos</span>
+<span class="keyword">const</span> [primero, segundo] = colores;
+<span class="comment">// primero = "rojo", segundo = "verde"</span>
+
+<span class="comment">// Saltar elementos</span>
+<span class="keyword">const</span> [, , tercero] = colores;
+<span class="comment">// tercero = "azul"</span>
+
+<span class="comment">// Rest operator</span>
+<span class="keyword">const</span> [principal, ...secundarios] = colores;
+<span class="comment">// principal = "rojo", secundarios = ["verde", "azul", "amarillo"]</span>
+
+<span class="comment">// Valores por defecto</span>
+<span class="keyword">const</span> [a = <span class="string">"A"</span>, b = <span class="string">"B"</span>, c = <span class="string">"C"</span>, d = <span class="string">"D"</span>, e = <span class="string">"E"</span>] = [<span class="number">1</span>, <span class="number">2</span>];
+<span class="comment">// a=1, b=2, c="C", d="D", e="E"</span></code></pre>
+        </div>
+    </section>
+
+    <!-- 5. OBJETOS -->
+    <section id="objetos" class="categoria">
+        <h2 class="categoria-titulo">🔍 Objetos y Destructuring</h2>
+
+        <div class="concepto">
+            <h3>Enhanced Object Literals (ES6)</h3>
+            <pre><code><span class="keyword">const</span> nombre = <span class="string">"Laptop"</span>;
+<span class="keyword">const</span> precio = <span class="number">999</span>;
+
+<span class="comment">// Propiedades shorthand</span>
+<span class="keyword">const</span> producto = { nombre, precio }; 
+<span class="comment">// { nombre: "Laptop", precio: 999 }</span>
+
+<span class="comment">// Métodos shorthand</span>
+<span class="keyword">const</span> calculadora = {
+    sumar(a, b) {      <span class="comment">// No necesita function</span>
+        <span class="keyword">return</span> a + b;
+    },
+    restar(a, b) {
+        <span class="keyword">return</span> a - b;
+    },
+    
+    <span class="comment">// Getters y Setters</span>
+    <span class="keyword">get</span> iva() {
+        <span class="keyword">return</span> <span class="keyword">this</span>.precio * <span class="number">0.21</span>;
+    }
+};
+
+<span class="comment">// Nombres de propiedades computadas</span>
+<span class="keyword">const</span> campo = <span class="string">"email"</span>;
+<span class="keyword">const</span> usuario = {
+    [campo]: <span class="string">"user@example.com"</span>,  <span class="comment">// email: "user@example.com"</span>
+    [<span class="string">`is_</span>${campo}<span class="string">_valid`</span>]: <span class="keyword">true</span>  <span class="comment">// is_email_valid: true</span>
+};</code></pre>
+        </div>
+
+        <div class="concepto">
+            <h3>Destructuring de Objetos</h3>
+            <pre><code><span class="keyword">const</span> usuario = {
+    nombre: <span class="string">"María"</span>,
+    edad: <span class="number">28</span>,
+    email: <span class="string">"maria@example.com"</span>,
+    direccion: {
+        ciudad: <span class="string">"Madrid"</span>,
+        pais: <span class="string">"España"</span>
+    }
+};
+
+<span class="comment">// Básico</span>
+<span class="keyword">const</span> { nombre, edad } = usuario;
+
+<span class="comment">// Con alias</span>
+<span class="keyword">const</span> { nombre: name, email: correo } = usuario;
+
+<span class="comment">// Valores por defecto</span>
+<span class="keyword">const</span> { telefono = <span class="string">"No disponible"</span> } = usuario;
+
+<span class="comment">// Anidado</span>
+<span class="keyword">const</span> { direccion: { ciudad } } = usuario;
+
+<span class="comment">// En parámetros de función</span>
+<span class="keyword">function</span> <span class="function">mostrarUsuario</span>({ nombre, edad, direccion: { ciudad } }) {
+    console.log(<span class="string">`${nombre}, ${edad} años, ${ciudad}`</span>);
+}
+
+<span class="comment">// En arrays de objetos</span>
+<span class="keyword">const</span> usuarios = [{ nombre: <span class="string">"Ana"</span> }, { nombre: <span class="string">"Luis"</span> }];
+usuarios.forEach(({ nombre }) => console.log(nombre));</code></pre>
+
+            <div class="ejemplo-area">
+                <div class="ejemplo-label">Extraer datos con Destructuring</div>
+                <button class="btn-ejemplo" onclick="demoDestructuring()">Probar Destructuring</button>
+                <div id="output-destructuring" class="output"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. ASÍNCRONO -->
+    <section id="asincrono" class="categoria">
+        <h2 class="categoria-titulo">⏳ JavaScript Asíncrono</h2>
+
+        <div class="concepto">
+            <h3>Promesas (Promises)</h3>
+            <pre><code><span class="comment">// Crear una promesa</span>
+<span class="keyword">const</span> fetchUsuario = (id) => {
+    <span class="keyword">return</span> <span class="keyword">new</span> Promise((resolve, reject) => {
+        setTimeout(() => {
+            <span class="keyword">if</span> (id > <span class="number">0</span>) {
+                resolve({ id, nombre: <span class="string">`Usuario ${id}`</span> });
+            } <span class="keyword">else</span> {
+                reject(<span class="keyword">new</span> Error(<span class="string">"ID inválido"</span>));
+            }
+        }, <span class="number">1000</span>);
+    });
+};
+
+<span class="comment">// Consumir con .then() .catch()</span>
+fetchUsuario(<span class="number">1</span>)
+    .then(usuario => {
+        console.log(<span class="string">"Recibido:"</span>, usuario);
+        <span class="keyword">return</span> usuario.nombre;
+    })
+    .then(nombre => console.log(<span class="string">"Nombre:"</span>, nombre))
+    .catch(error => console.error(<span class="string">"Error:"</span>, error.message))
+    .finally(() => console.log(<span class="string">"Finalizado"</span>));
+
+<span class="comment">// Promise.all() - Esperar múltiples promesas</span>
+<span class="keyword">const</span> promesas = [
+    fetchUsuario(<span class="number">1</span>),
+    fetchUsuario(<span class="number">2</span>),
+    fetchUsuario(<span class="number">3</span>)
+];
+Promise.all(promesas).then(usuarios => console.log(usuarios));</code></pre>
+        </div>
+
+        <div class="concepto">
+            <h3>Async/Await (ES2017)</h3>
+            <p class="descripcion">
+                Sintaxis más limpia para trabajar con promesas. Hace que el código asíncrono parezca síncrono [^10^][^11^].
+            </p>
+            <pre><code><span class="comment">// Función async</span>
+<span class="keyword">async function</span> <span class="function">obtenerDatos</span>(id) {
+    <span class="keyword">try</span> {
+        console.log(<span class="string">"Cargando..."</span>);
+        
+        <span class="comment">// await pausa la ejecución hasta que la promesa se resuelva</span>
+        <span class="keyword">const</span> usuario = <span class="keyword">await</span> fetchUsuario(id);
+        
+        <span class="comment">// Múltiples awaits secuenciales</span>
+        <span class="keyword">const</span> pedidos = <span class="keyword">await</span> fetchPedidos(usuario.id);
+        
+        <span class="keyword">return</span> { usuario, pedidos };
+    } <span class="keyword">catch</span> (error) {
+        console.error(<span class="string">"Error:"</span>, error.message);
+        <span class="keyword">return</span> <span class="keyword">null</span>;
+    }
+}
+
+<span class="comment">// Ejecutar</span>
+obtenerDatos(<span class="number">1</span>).then(data => console.log(data));
+
+<span class="comment">// Parallel execution (ejecución paralela)</span>
+<span class="keyword">async function</span> <span class="function">cargaParalela</span>() {
+    <span class="keyword">const</span> [usuarios, productos] = <span class="keyword">await</span> Promise.all([
+        fetchUsuarios(),    <span class="comment">// No bloquea</span>
+        fetchProductos()    <span class="comment">// Se ejecuta simultáneamente</span>
+    ]);
+}</code></pre>
+
+            <div class="ejemplo-area">
+                <div class="ejemplo-label">Simulación Async/Await</div>
+                <button class="btn-ejemplo" onclick="demoAsync()">Ejecutar Async (1s)</button>
+                <button class="btn-ejemplo" onclick="demoPromiseAll()">Promise.all()</button>
+                <div id="output-async" class="output"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CLASES -->
+    <section id="clases" class="categoria">
+        <h2 class="categoria-titulo">🏗️ Clases (ES6) y Módulos</h2>
+
+        <div class="concepto">
+            <h3>Sintaxis de Clases</h3>
+            <pre><code><span class="keyword">class</span> <span class="function">Animal</span> {
+    <span class="comment">// Propiedades privadas (ES2022)</span>
+    #especie;
+    
+    <span class="keyword">constructor</span>(nombre, edad) {
+        <span class="keyword">this</span>.nombre = nombre;
+        <span class="keyword">this</span>.edad = edad;
+        <span class="keyword">this</span>.#especie = <span class="string">"Desconocida"</span>;
+    }
+    
+    <span class="comment">// Método</span>
+    hablar() {
+        <span class="keyword">return</span> <span class="string">`${this.nombre} hace un sonido`</span>;
+    }
+    
+    <span class="comment">// Getter</span>
+    <span class="keyword">get</span> info() {
+        <span class="keyword">return</span> <span class="string">`${this.nombre}, ${this.edad} años`</span>;
+    }
+    
+    <span class="comment">// Setter</span>
+    <span class="keyword">set</span> especie(valor) {
+        <span class="keyword">this</span>.#especie = valor;
+    }
+    
+    <span class="comment">// Método estático</span>
+    <span class="keyword">static</span> esMayorDeEdad(edad) {
+        <span class="keyword">return</span> edad >= <span class="number">18</span>;
+    }
+}
+
+<span class="comment">// Herencia</span>
+<span class="keyword">class</span> <span class="function">Perro</span> <span class="keyword">extends</span> Animal {
+    <span class="keyword">constructor</span>(nombre, edad, raza) {
+        <span class="keyword">super</span>(nombre, edad); <span class="comment">// Llamar constructor padre</span>
+        <span class="keyword">this</span>.raza = raza;
+    }
+    
+    hablar() { <span class="comment">// Sobrescribir método</span>
+        <span class="keyword">return</span> <span class="string">`${this.nombre} ladra: ¡Guau!`</span>;
+    }
+}
+
+<span class="keyword">const</span> miPerro = <span class="keyword">new</span> Perro(<span class="string">"Rex"</span>, <span class="number">5</span>, <span class="string">"Pastor Alemán"</span>);
+console.log(miPerro.hablar()); <span class="comment">// Rex ladra: ¡Guau!</span>
+console.log(Animal.esMayorDeEdad(<span class="number">5</span>)); <span class="comment">// false</span></code></pre>
+
+            <div class="ejemplo-area">
+                <div class="ejemplo-label">Sistema de Clases</div>
+                <button class="btn-ejemplo" onclick="demoClases()">Crear Instancias</button>
+                <div id="output-clases" class="output"></div>
+            </div>
+        </div>
+
+        <div class="concepto">
+            <h3>Módulos ES6 (Import/Export)</h3>
+            <pre><code><span class="comment">// math.js - Exportaciones</span>
+<span class="keyword">export const</span> PI = <span class="number">3.14159</span>;
+
+<span class="keyword">export function</span> <span class="function">sumar</span>(a, b) {
+    <span class="keyword">return</span> a + b;
+}
+
+<span class="keyword">export default class</span> <span class="function">Calculadora</span> {
+    multiplicar(a, b) { <span class="keyword">return</span> a * b; }
+}
+
+<span class="comment">// app.js - Importaciones</span>
+<span class="keyword">import</span> Calculadora, { PI, sumar } <span class="keyword">from</span> <span class="string">'./math.js'</span>;
+<span class="keyword">import</span> * <span class="keyword">as</span> Matematicas <span class="keyword">from</span> <span class="string">'./math.js'</span>;
+<span class="keyword">import</span> { sumar <span class="keyword">as</span> add } <span class="keyword">from</span> <span class="string">'./math.js'</span>;
+
+<span class="keyword">const</span> calc = <span class="keyword">new</span> Calculadora();
+console.log(sumar(<span class="number">2</span>, <span class="number">3</span>));           <span class="comment">// 5</span>
+console.log(Matematicas.PI);      <span class="comment">// 3.14159</span></code></pre>
+        </div>
+    </section>
+
+    <!-- 8. DOM -->
+    <section id="dom" class="categoria">
+        <h2 class="categoria-titulo">🌐 Manipulación del DOM</h2>
+
+        <div class="concepto">
+            <h3>Selectores y Manipulación</h3>
+            <pre><code><span class="comment">// Selectores modernos</span>
+<span class="keyword">const</span> elemento = document.querySelector(<span class="string">'.clase'</span>);     <span class="comment">// Primer match</span>
+<span class="keyword">const</span> elementos = document.querySelectorAll(<span class="string">'.item'</span>);   <span class="comment">// NodeList</span>
+<span class="keyword">const</span> porId = document.getElementById(<span class="string">'unico'</span>);
+<span class="keyword">const</span> porClase = document.getElementsByClassName(<span class="string">'grupo'</span>);
+
+<span class="comment">// Manipulación de clases (moderno)</span>
+elemento.classList.add(<span class="string">'activo'</span>);
+elemento.classList.remove(<span class="string">'oculto'</span>);
+elemento.classList.toggle(<span class="string">'visible'</span>);
+elemento.classList.contains(<span class="string">'activo'</span>); <span class="comment">// boolean</span>
+
+<span class="comment">// Crear elementos</span>
+<span class="keyword">const</span> div = document.createElement(<span class="string">'div'</span>);
+div.textContent = <span class="string">'Texto seguro'</span>;  <span class="comment">// Escapa HTML</span>
+div.innerHTML = <span class="string">'&lt;strong&gt;HTML&lt;/strong&gt;'</span>; <span class="comment">// Interpreta HTML</span>
+div.setAttribute(<span class="string">'data-id'</span>, <span class="string">'123'</span>);
+div.style.backgroundColor = <span class="string">'#3b82f6'</span>;
+
+<span class="comment">// Event Listeners modernos</span>
+button.addEventListener(<span class="string">'click'</span>, (e) => {
+    e.preventDefault(); <span class="comment">// Prevenir comportamiento default</span>
+    e.stopPropagation(); <span class="comment">// Detener bubbling</span>
+    console.log(<span class="string">'Click!'</span>, e.target);
+});
+
+<span class="comment">// Delegación de eventos (performance)</span>
+document.body.addEventListener(<span class="string">'click'</span>, (e) => {
+    <span class="keyword">if</span> (e.target.matches(<span class="string">'.btn-eliminar'</span>)) {
+        <span class="comment">// Manejar click en botones dinámicos</span>
+    }
+});</code></pre>
+
+            <div class="ejemplo-area">
+                <div class="ejemplo-label">Manipulación DOM en vivo</div>
+                <div id="demo-dom-container" style="padding: 15px; background: rgba(15,23,42,0.5); border-radius: 8px; margin-bottom: 10px;">
+                    <p id="demo-texto">Texto original</p>
+                </div>
+                <button class="btn-ejemplo" onclick="cambiarTexto()">Cambiar Texto</button>
+                <button class="btn-ejemplo" onclick="agregarElemento()">Agregar Elemento</button>
+                <button class="btn-ejemplo" onclick="toggleClase()">Toggle Clase</button>
+                <div id="output-dom" class="output"></div>
+            </div>
+        </div>
+
+        <div class="concepto">
+            <h3>Fetch API (AJAX Moderno)</h3>
+            <pre><code><span class="comment">// GET request</span>
+<span class="keyword">async function</span> <span class="function">obtenerUsuarios</span>() {
+    <span class="keyword">try</span> {
+        <span class="keyword">const</span> response = <span class="keyword">await</span> fetch(<span class="string">'https://api.example.com/users'</span>);
+        
+        <span class="keyword">if</span> (!response.ok) {
+            <span class="keyword">throw</span> <span class="keyword">new</span> Error(<span class="string">`HTTP ${response.status}`</span>);
+        }
+        
+        <span class="keyword">const</span> data = <span class="keyword">await</span> response.json();
+        <span class="keyword">return</span> data;
+    } <span class="keyword">catch</span> (error) {
+        console.error(<span class="string">'Fetch error:'</span>, error);
+    }
+}
+
+<span class="comment">// POST request con JSON</span>
+<span class="keyword">async function</span> <span class="function">crearUsuario</span>(datos) {
+    <span class="keyword">const</span> response = <span class="keyword">await</span> fetch(<span class="string">'https://api.example.com/users'</span>, {
+        method: <span class="string">'POST'</span>,
+        headers: {
+            <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span>,
+            <span class="string">'Authorization'</span>: <span class="string">'Bearer token'</span>
+        },
+        body: JSON.stringify(datos)
+    });
+    <span class="keyword">return</span> response.json();
+}</code></pre>
+        </div>
+    </section>
+
+    <!-- 9. CARACTERÍSTICAS MODERNAS -->
+    <section id="moderno" class="categoria">
+        <h2 class="categoria-titulo">🚀 Características Modernas (ES2020+)</h2>
+
+        <div class="concepto">
+            <h3>Nullish Coalescing (??) y Optional Chaining (?.)</h3>
+            <pre><code><span class="keyword">const</span> usuario = {
+    nombre: <span class="string">"Ana"</span>,
+    configuracion: {
+        tema: <span class="string">"oscuro"</span>
+    }
+};
+
+<span class="comment">// Optional Chaining (?.)</span>
+<span class="keyword">const</span> tema = usuario?.configuracion?.tema; <span class="comment">// "oscuro"</span>
+<span class="keyword">const</span> telefono = usuario?.contacto?.telefono; <span class="comment">// undefined (no error)</span>
+
+<span class="comment">// Nullish Coalescing (??) - solo null/undefined, no 0 o ""</span>
+<span class="keyword">const</span> volumen = <span class="number">0</span>;
+<span class="keyword">const</span> nivel = volumen ?? <span class="number">50</span>; <span class="comment">// 0 (no 50, porque 0 no es nullish)</span>
+
+<span class="keyword">const</span> nombre = <span class="keyword">null</span>;
+<span class="keyword">const</span> displayName = nombre ?? <span class="string">"Invitado"</span>; <span class="comment">// "Invitado"</span>
+
+<span class="comment">// Combinados</span>
+<span class="keyword">const</span> ciudad = usuario?.direccion?.ciudad ?? <span class="string">"Desconocida"</span>;</code></pre>
+
+            <div class="ejemplo-area">
+                <div class="ejemplo-label">Operadores Modernos</div>
+                <button class="btn-ejemplo" onclick="demoModerno()">Probar ?. y ??</button>
+                <div id="output-moderno" class="output"></div>
+            </div>
+        </div>
+
+        <div class="concepto">
+            <h3>Otras Características ES2020+</h3>
+            <div class="grid-ejemplos">
+                <div class="card-ejemplo">
+                    <h4>BigInt</h4>
+                    <code>9007199254740991n</code>
+                    <p>Números enteros grandes</p>
+                </div>
+                <div class="card-ejemplo">
+                    <h4>Promise.allSettled</h4>
+                    <code>Espera todas sin fallar</code>
+                    <p>Como Promise.all pero nunca rechaza</p>
+                </div>
+                <div class="card-ejemplo">
+                    <h4>String.prototype.matchAll</h4>
+                    <code>Coincidencias regex</code>
+                    <p>Iterador de todas las coincidencias</p>
+                </div>
+                <div class="card-ejemplo">
+                    <h4>Object.fromEntries</h4>
+                    <code>Array a Objeto</code>
+                    <p>Inverso de Object.entries</p>
+                </div>
+                <div class="card-ejemplo">
+                    <h4>Array.prototype.at()</h4>
+                    <code>arr.at(-1)</code>
+                    <p>Acceso con índices negativos</p>
+                </div>
+                <div class="card-ejemplo">
+                    <h4>Top-level await</h4>
+                    <code>await en módulos</code>
+                    <p>Sin necesidad de async function</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; margin-top: 80px; padding: 40px; color: #64748b; border-top: 1px solid rgba(251, 191, 36, 0.1);">
+        <p>⚡ Guía de JavaScript ES6+ (2015-2024)</p>
+        <p style="margin-top: 10px; font-size: 0.9rem;">Incluye: Variables, Arrow Functions, Arrays, Objetos, Async/Await, Clases y más</p>
+    </footer>
+
+    <!-- SCRIPTS DE DEMOSTRACIÓN -->
+    <script>
+        // 1. Demo Scope
+        function demoScope() {
+            const output = document.getElementById('output-scope');
+            
+            if (true) {
+                var funcionScoped = "Soy var (function scoped)";
+                let blockScoped = "Soy let (block scoped)";
+                const alsoBlock = "Soy const (block scoped)";
+            }
+            
+            try {
+                output.innerHTML = `
+                    <strong>var:</strong> ${funcionScoped}<br>
+                    <strong>let:</strong> ${typeof blockScoped === 'undefined' ? '❌ No accesible (ReferenceError)' : blockScoped}<br>
+                    <strong>const:</strong> ${typeof alsoBlock === 'undefined' ? '❌ No accesible (ReferenceError)' : alsoBlock}
+                `;
+            } catch (e) {
+                output.textContent = "Error: " + e.message;
+            }
+        }
+
+        // 2. Demo Funciones
+        function probarFunciones() {
+            const nombre = document.getElementById('input-nombre').value;
+            const output = document.getElementById('output-funciones');
+            
+            // Arrow functions
+            const saludar = (name) => `¡Hola, ${name}!`;
+            const duplicar = num => num * 2;
+            const calcular = (a, b) => {
+                const suma = a + b;
+                return suma * 2;
+            };
+            
+            output.innerHTML = `
+                <strong>Arrow function:</strong> ${saludar(nombre)}<br>
+                <strong>Duplicar 21:</strong> ${duplicar(21)}<br>
+                <strong>Calcular (5+3)*2:</strong> ${calcular(5, 3)}
+            `;
+        }
+
+        // 3. Demo Rest y Spread
+        function calcularRest(...numeros) {
+            const output = document.getElementById('output-rest');
+            const suma = numeros.reduce((total, num) => total + num, 0);
+            output.innerHTML = `<strong>Rest params:</strong> Recibidos [${numeros.join(', ')}]<br><strong>Suma total:</strong> ${suma}`;
+        }
+
+        function usarSpread() {
+            const output = document.getElementById('output-rest');
+            const arr1 = [1, 2, 3];
+            const arr2 = [...arr1, 4, 5, 6];
+            const obj1 = { a: 1, b: 2 };
+            const obj2 = { ...obj1, c: 3 };
+            
+            output.innerHTML = `
+                <strong>Original:</strong> [${arr1.join(', ')}]<br>
+                <strong>Con spread:</strong> [${arr2.join(', ')}]<br>
+                <strong>Objeto combinado:</strong> ${JSON.stringify(obj2)}
+            `;
+        }
+
+        // 4. Demo Strings
+        function probarStrings() {
+            const input = document.getElementById('input-string').value;
+            const output = document.getElementById('output-strings');
+            
+            output.innerHTML = `
+                <strong>Original:</strong> "${input}"<br>
+                <strong>.trim():</strong> "${input.trim()}"<br>
+                <strong>.includes('Java'):</strong> ${input.includes('Java')}<br>
+                <strong>.toUpperCase():</strong> ${input.toUpperCase()}<br>
+                <strong>.replaceAll('a', '@'):</strong> ${input.replaceAll('a', '@')}<br>
+                <strong>.padStart(30, '*'):</strong> ${input.trim().padStart(30, '*')}
+            `;
+        }
+
+        // 5. Demo Arrays
+        function demoArrays() {
+            const output = document.getElementById('output-arrays');
+            const numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+            
+            const pares = numeros.filter(n => n % 2 === 0);
+            const duplicados = pares.map(n => n * 2);
+            const suma = duplicados.reduce((acc, n) => acc + n, 0);
+            
+            output.innerHTML = `
+                <strong>Original:</strong> [${numeros.join(', ')}]<br>
+                <strong>.filter(n => n%2===0):</strong> [${pares.join(', ')}]<br>
+                <strong>.map(n => n*2):</strong> [${duplicados.join(', ')}]<br>
+                <strong>.reduce((a,b)=>a+b,0):</strong> ${suma}<br>
+                <strong>.find(n > 5):</strong> ${numeros.find(n => n > 5)}<br>
+                <strong>.some(n > 9):</strong> ${numeros.some(n => n > 9)}<br>
+                <strong>.every(n > 0):</strong> ${numeros.every(n => n > 0)}
+            `;
+        }
+
+        // 6. Demo Destructuring
+        function demoDestructuring() {
+            const output = document.getElementById('output-destructuring');
+            
+            const usuario = {
+                nombre: "María García",
+                edad: 28,
+                email: "maria@example.com",
+                direccion: {
+                    ciudad: "Madrid",
+                    pais: "España",
+                    codigo: "28001"
+                },
+                hobbies: ["programar", "leer", "viajar"]
+            };
+            
+            // Destructuring anidado
+            const { nombre, edad, direccion: { ciudad, pais }, hobbies: [primero] } = usuario;
+            
+            // En parámetros
+            const mostrarInfo = ({ nombre, edad, direccion: { ciudad } }) => 
+                `${nombre}, ${edad} años, vive en ${ciudad}`;
+            
+            output.innerHTML = `
+                <strong>Extraído:</strong> ${nombre}, ${edad} años<br>
+                <strong>Ubicación:</strong> ${ciudad}, ${pais}<br>
+                <strong>Primer hobby:</strong> ${primero}<br>
+                <strong>Función:</strong> ${mostrarInfo(usuario)}
+            `;
+        }
+
+        // 7. Demo Async/Await
+        async function demoAsync() {
+            const output = document.getElementById('output-async');
+            output.textContent = "⏳ Cargando... (simulando 1s)";
+            
+            // Simular fetch
+            const fetchUsuario = (id) => new Promise((resolve) => {
+                setTimeout(() => resolve({ id, nombre: `Usuario ${id}`, email: "user@test.com" }), 1000);
+            });
+            
+            try {
+                const usuario = await fetchUsuario(42);
+                output.innerHTML = `
+                    <strong>✅ Datos recibidos:</strong><br>
+                    ID: ${usuario.id}<br>
+                    Nombre: ${usuario.nombre}<br>
+                    Email: ${usuario.email}
+                `;
+            } catch (error) {
+                output.textContent = "❌ Error: " + error.message;
+            }
+        }
+
+        async function demoPromiseAll() {
+            const output = document.getElementById('output-async');
+            output.textContent = "⏳ Cargando 3 recursos en paralelo...";
+            
+            const promesas = [
+                new Promise(r => setTimeout(() => r("📦 Productos"), 800)),
+                new Promise(r => setTimeout(() => r("👥 Usuarios"), 600)),
+                new Promise(r => setTimeout(() => r("📊 Estadísticas"), 1000))
+            ];
+            
+            const resultados = await Promise.all(promesas);
+            output.innerHTML = `<strong>✅ Todos completados:</strong><br>${resultados.join('<br>')}`;
+        }
+
+        // 8. Demo Clases
+        function demoClases() {
+            const output = document.getElementById('output-clases');
+            
+            class Animal {
+                constructor(nombre) {
+                    this.nombre = nombre;
+                }
+                hablar() {
+                    return `${this.nombre} hace un sonido`;
+                }
+            }
+            
+            class Perro extends Animal {
+                constructor(nombre, raza) {
+                    super(nombre);
+                    this.raza = raza;
+                }
+                hablar() {
+                    return `${this.nombre} (un ${this.raza}) ladra: ¡Guau!`;
+                }
+                static info() {
+                    return "Los perros son los mejores amigos";
+                }
+            }
+            
+            const miPerro = new Perro("Rex", "Pastor Alemán");
+            
+            output.innerHTML = `
+                <strong>Instancia creada:</strong> ${miPerro.nombre}<br>
+                <strong>Método sobrescrito:</strong> ${miPerro.hablar()}<br>
+                <strong>Método estático:</strong> ${Perro.info()}
+            `;
+        }
+
+        // 9. Demo DOM
+        let contadorDOM = 0;
+        
+        function cambiarTexto() {
+            const texto = document.getElementById('demo-texto');
+            const nombres = ["JavaScript", "ES6+", "Developer", "Código", "Futuro"];
+            const aleatorio = nombres[Math.floor(Math.random() * nombres.length)];
+            texto.textContent = `¡Hola, ${aleatorio}!`;
+            document.getElementById('output-dom').textContent = `Texto cambiado a: "${aleatorio}"`;
+        }
+        
+        function agregarElemento() {
+            contadorDOM++;
+            const container = document.getElementById('demo-dom-container');
+            const nuevo = document.createElement('div');
+            nuevo.style.cssText = 'background: #f59e0b; color: white; padding: 5px 10px; margin: 5px 0; border-radius: 4px;';
+            nuevo.textContent = `Elemento dinámico #${contadorDOM}`;
+            container.appendChild(nuevo);
+            document.getElementById('output-dom').textContent = `Agregado elemento #${contadorDOM}`;
+        }
+        
+        function toggleClase() {
+            const container = document.getElementById('demo-dom-container');
+            container.classList.toggle('activo');
+            const tieneClase = container.classList.contains('activo');
+            container.style.border = tieneClase ? '2px solid #f59e0b' : 'none';
+            document.getElementById('output-dom').textContent = `Clase 'activo': ${tieneClase}`;
+        }
+
+        // 10. Demo Moderno (?. y ??)
+        function demoModerno() {
+            const output = document.getElementById('output-moderno');
+            
+            const usuarios = [
+                { nombre: "Ana", config: { tema: "oscuro" }, edad: 0 },
+                { nombre: "Luis", config: null },
+                null,
+                { nombre: "Pedro" }
+            ];
+            
+            const resultados = usuarios.map((u, i) => {
+                // Optional chaining
+                const tema = u?.config?.tema ?? "light (default)";
+                // Nullish coalescing (0 no es nullish, se mantiene)
+                const edad = u?.edad ?? 18;
+                return `Usuario ${i+1}: tema=${tema}, edad=${edad}`;
+            });
+            
+            output.innerHTML = resultados.join('<br>');
+        }
+    </script>
+</body>
+</html>

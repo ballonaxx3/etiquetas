@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Completa de CSS - Propiedades y Funciones Esenciales</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        /* Navegación */
+        .nav-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 40px;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 50px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .nav-btn {
+            padding: 8px 20px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            color: #cbd5e1;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: #3b82f6;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Categorías */
+        .categoria {
+            margin-top: 60px;
+            scroll-margin-top: 100px;
+        }
+
+        .categoria-titulo {
+            font-size: 2rem;
+            color: #60a5fa;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(96, 165, 250, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Tarjetas de propiedades */
+        .propiedad {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .propiedad:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(96, 165, 250, 0.3);
+        }
+
+        .propiedad h3 {
+            color: #f472b6;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .descripcion {
+            color: #94a3b8;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        /* Código */
+        pre {
+            background: #0f172a;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            overflow-x: auto;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            color: #a5b4fc;
+            font-size: 0.9rem;
+        }
+
+        .tag { color: #f472b6; }
+        .prop { color: #60a5fa; }
+        .val { color: #a3e635; }
+        .sel { color: #fbbf24; }
+
+        /* Área de ejemplo */
+        .ejemplo-area {
+            background: #334155;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 15px;
+            border: 2px dashed rgba(148, 163, 184, 0.2);
+        }
+
+        .ejemplo-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        /* ============ EJEMPLOS ESPECÍFICOS ============ */
+
+        /* 1. MODELO DE CAJA */
+        .caja-width {
+            width: 200px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .caja-height {
+            height: 100px;
+            background: linear-gradient(180deg, #ec4899, #f43f5e);
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .caja-margin {
+            margin: 30px;
+            background: #8b5cf6;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .caja-padding {
+            padding: 40px;
+            background: #10b981;
+            border-radius: 8px;
+        }
+
+        .caja-border {
+            border: 4px solid #f59e0b;
+            border-radius: 12px;
+            padding: 20px;
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .caja-outline {
+            outline: 3px dashed #ef4444;
+            outline-offset: 10px;
+            padding: 20px;
+            margin: 10px;
+            background: #1e293b;
+        }
+
+        /* 2. TEXTO Y TIPOGRAFÍA */
+        .texto-font-size { font-size: 24px; }
+        .texto-font-weight { font-weight: bold; }
+        .texto-font-style { font-style: italic; }
+        .texto-color { color: #f472b6; }
+        .texto-align { text-align: center; background: rgba(96, 165, 250, 0.1); padding: 10px; }
+        .texto-decoration { text-decoration: underline wavy #a78bfa; }
+        .texto-transform { text-transform: uppercase; letter-spacing: 2px; }
+        .texto-shadow { text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 20px rgba(244, 114, 182, 0.5); font-size: 24px; }
+        .texto-spacing { letter-spacing: 5px; word-spacing: 15px; }
+
+        /* 3. FONDOS */
+        .fondo-color { 
+            background-color: #3b82f6; 
+            padding: 30px; 
+            border-radius: 8px;
+        }
+        .fondo-gradient {
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px;
+            border-radius: 8px;
+            color: white;
+        }
+        .fondo-image {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect fill="%23334155" width="100" height="100"/><circle fill="%234f46e5" cx="50" cy="50" r="30"/></svg>');
+            background-size: cover;
+            padding: 40px;
+            border-radius: 8px;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        /* 4. DISPLAY Y POSICIONAMIENTO */
+        .disp-flex {
+            display: flex;
+            gap: 10px;
+            background: rgba(96, 165, 250, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .disp-flex > div {
+            background: #3b82f6;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .disp-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background: rgba(168, 85, 247, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .disp-grid > div {
+            background: #a855f7;
+            padding: 20px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .pos-relative {
+            position: relative;
+            background: #1e293b;
+            padding: 40px;
+            border: 2px solid #475569;
+        }
+        .pos-absolute {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ef4444;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        /* 5. TRANSFORMACIONES */
+        .transform-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .box-transform {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .box-transform:hover {
+            transform: rotate(45deg) scale(1.1);
+        }
+
+        /* 6. ANIMACIONES */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .anim-bounce {
+            animation: bounce 1s infinite;
+            background: #f59e0b;
+            padding: 20px 40px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .anim-rotate {
+            animation: rotate 3s linear infinite;
+            width: 50px;
+            height: 50px;
+            background: #10b981;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 7. TRANSICIONES */
+        .btn-transition {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-transition:hover {
+            background: #8b5cf6;
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        /* 8. FLEXBOX AVANZADO */
+        .flex-demo {
+            display: flex;
+            gap: 10px;
+            background: rgba(59, 130, 246, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            height: 150px;
+        }
+        .flex-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 6px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .flex-item:nth-child(2) {
+            flex: 2;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        /* 9. GRID AVANZADO */
+        .grid-demo {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 10px;
+            background: rgba(236, 72, 153, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .grid-item {
+            background: #ec4899;
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .grid-item-wide {
+            grid-column: span 2;
+            background: #8b5cf6;
+        }
+
+        /* 10. FUNCIONES CSS */
+        .func-calc {
+            width: calc(100% - 100px);
+            background: #10b981;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .func-minmax {
+            width: min(500px, 90%);
+            background: #f59e0b;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .func-clamp {
+            font-size: clamp(16px, 5vw, 32px);
+            background: rgba(59, 130, 246, 0.2);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* 11. SOMBRAS Y EFECTOS */
+        .shadow-box {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 
+                0 4px 6px -1px rgba(0, 0, 0, 0.1),
+                0 2px 4px -1px rgba(0, 0, 0, 0.06),
+                0 20px 25px -5px rgba(0, 0, 0, 0.1),
+                0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .shadow-text {
+            font-size: 32px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 
+                0 0 10px rgba(167, 139, 250, 0.5),
+                0 0 20px rgba(167, 139, 250, 0.3),
+                0 0 30px rgba(167, 139, 250, 0.2);
+        }
+
+        /* 12. FILTROS */
+        .filter-demo {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .filter-box {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: filter 0.3s;
+        }
+        .filter-blur:hover { filter: blur(4px); }
+        .filter-brightness:hover { filter: brightness(1.5); }
+        .filter-contrast:hover { filter: contrast(200%); }
+        .filter-grayscale:hover { filter: grayscale(100%); }
+        .filter-sepia:hover { filter: sepia(100%); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .categoria-titulo { font-size: 1.5rem; }
+            .nav-categories { 
+                position: relative; 
+                top: 0;
+                border-radius: 12px;
+            }
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        nav{
+    display:flex;
+    justify-content:center;
+    gap:.5rem;
+    padding:1.2rem 1rem;
+    background:var(--glass-bg);
+    backdrop-filter:var(--blur);
+    border-bottom:1px solid var(--glass-border);
+    border-top:1px solid var(--glass-border);
+    position:sticky;
+    top:0;
+    z-index:100;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:var(--text);
+    text-decoration:none;
+    font-weight:500;
+    padding:.6rem 1.2rem;
+    border-radius:8px;
+    transition:var(--transition);
+}
+
+nav a:hover{
+    background:rgba(255,255,255,0.4);
+    color:var(--accent);
+    transform:translateY(-2px);
+}
+
+nav a.active{
+    background:rgba(255,255,255,0.5);
+    color:var(--accent);
+    font-weight:600;
+}
+    </style>
+</head>
+<body>
+    <nav aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="paginah.html">HTML</a>
+        <a href="paginac.html">CSS</a>
+        <a href="paginaj.html">JavaScript</a>
+    </nav>
+
+    <h1>🎨 Guía Completa de CSS</h1>
+    <p class="subtitle">Propiedades, funciones y ejemplos interactivos más importantes de CSS3</p>
+
+    <nav class="nav-categories">
+        <a href="#caja" class="nav-btn">📦 Caja</a>
+        <a href="#texto" class="nav-btn">📝 Texto</a>
+        <a href="#fondos" class="nav-btn">🎨 Fondos</a>
+        <a href="#display" class="nav-btn">🖥️ Display</a>
+        <a href="#posicion" class="nav-btn">📍 Posición</a>
+        <a href="#flexbox" class="nav-btn">⚡ Flexbox</a>
+        <a href="#grid" class="nav-btn">🔲 Grid</a>
+        <a href="#transform" class="nav-btn">🔄 Transform</a>
+        <a href="#animaciones" class="nav-btn">✨ Animaciones</a>
+        <a href="#funciones" class="nav-btn">🔧 Funciones</a>
+        <a href="#efectos" class="nav-btn">💫 Efectos</a>
+    </nav>
+
+    <!-- 1. MODELO DE CAJA -->
+    <section id="caja" class="categoria">
+        <h2 class="categoria-titulo">📦 Modelo de Caja (Box Model)</h2>
+
+        <div class="propiedad">
+            <h3>width / height</h3>
+            <p class="descripcion">Define el ancho y alto de un elemento. Puedes usar px, %, rem, vw/vh, etc.</p>
+            <pre><code><span class="sel">.elemento</span> {
+  <span class="prop">width</span>: <span class="val">200px</span>;
+  <span class="prop">height</span>: <span class="val">100px</span>;
+  <span class="prop">max-width</span>: <span class="val">100%</span>; <span class="tag">/* Responsive */</span>
+}</code></pre>
+            <div class="ejemplo-area">
+                <div class="ejemplo-label">Ejemplo width: 200px</div>
+                <div class="caja-width">Ancho fijo de 200px</div>
+                <br>
+                <div class="ejemplo-label">Ejemplo height: 100px</div>
+                <div class="caja-height">Alto de 100px</div>
+            </div>
+        </div>
+
+        <div class="propiedad">
+            <h3>margin</h3>
+            <p class="descripcion">Espacio exterior alrededor del elemento. Valores: top right bottom left (sentido horario).</p>
+            <pre><code><span class="sel">.elemento</span> {
+  <span class="prop">margin</span>: <span class="val">20px</span>; <span class="tag">/* Los 4 lados */</span>
+  <span class="prop">margin</span>: <span class="val">10px 20px</span>; <span class="tag">/* vertical horizontal */</span>
+  <span class="prop">margin</span>: <span class="val">10px 20px 30px 40px</span>; <span class="tag">/* top right bottom left */</span>
+  <span class="prop">margin-top</span>: <span class="val">auto</span>; <span class="tag">/* Centrado vertical en flex */</span>
+}</code></pre>
+            <div class="ejemplo-area">
+                <div style="background: rgba(255,255,255,0.1); border: 2px dashed #64748b;">
+                    <div class="caja-margin">margin: 30px (espacio exterior naranja)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="propiedad">
+            <h3>padding</h3>
+            <p class="descripcion">Espacio interior entre el contenido y el borde del elemento.</p>
+            <pre><code><span class="sel">.elemento</span> {
+  <span class="prop">padding</span>: <span class="val">20px</span>;
+  <span class="prop">padding</span>: <span class="val">10px 20px</span>;
+  <span class="prop">box-sizing</span>: <span class="val">border-box</span>; <span class="tag">/* Padding no aumenta el tamaño total */</span>
+}</code></pre>
+            <div class="ejemplo-area">
+                <div class="caja-padding">padding: 40px (espacio interior verde)</div>
+            </div>
+        </div>
+
+        <div class="propiedad">
+            <h3>border</h3>
+            <p class="descripcion">Define el borde del elemento: ancho, estilo y color.</p>
+            <pre><code><span class="sel">.elemento</span> {
+  <span class="prop">border</span>: <span class="val">2px solid #3b82f6</span>;
+  <span class="prop">border-radius</span>: <span class="val">12px</span>; <span class="tag">/* Esquinas redondeadas */</span>
+  <span class="prop">border-width</span>: <span class="val">4px</span>;
+  <span class="prop">border-style</span>: <span class="val">dashed | dotted | double | groove</span>;
+}</code></pre>
+            <div class="ejemplo-area">
+                <div class="caja-border">border: 4px solid orange + border-radius: 12px</div>
+            </div>
+        </div>
+
+        <div class="propiedad">
+            <h3>outline</h3>
+            <p class="descripcion">Similar a border pero no ocupa espacio en el layout. Ideal para focus states.</p>
+            <pre><code><span class="sel">.elemento</span> {
+  <span class="prop">outline</span>: <span class="val">3px dashed red</span>;
+  <span class="prop">outline-offset</span>: <span class="val">10px</span>; <span class="tag">/* Separación del borde */</span>
+}</code></pre>
+            <div class="ejemplo-area">
+                <div class="caja-outline">outline: 3px dashed red con offset de 10px</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. TEXTO Y TIPOGRAFÍA -->
+    <section id="texto" class="categoria">
+        <h2 class="categoria-titulo">📝 Texto y Tipografía</h2>
+
+        <div class="propiedad">
+            <h3>font-family / font-size / font-weight</h3>
+            <p class="descripcion">Controlan la fuente, tamaño y grosor del texto.</p>
+            <pre><code><span class="sel">body</span> {
+  <span class="prop">font-family</span>: <span class="val">'Segoe UI', system-ui, sans-serif</span>;
+  <span class="prop">font-size</span>: <span class="val">16px</span>; <span class="tag">/* o rem para accesibilidad */</span>
+  <span class="prop">font-weight</span>: <span class="val">400</span>; <span class="tag">/* 100-900, normal, bold */</span>
+  <span class="prop">font-style</span>: <span class="val">italic</span>;
+}</code></pre>
+            <div class="ejemplo-area">
+                <p class="texto-font-size">font-size: 24px</p>
+                <p class="texto-font-weight">font-weight: bold</p>
+                <p class="texto-font-style">font-style: italic</p>
+            </div>
+        </div>
+
+        <div class="propiedad">
+            <h3>color / text-align / text-decoration</h3>
+            <p class="descripcion">Color del texto, alineación y decoraciones.</p>
+            <pre><code><span class="sel">.texto</span> {
+  <span class="prop">color</span>: <span class="val">#f472b6</span>; <span class="tag">/* o rgb(), hsl(), nombre */</span>
+  <span class="prop">text-align</span>: <span class="val">center | left | right | justify</span>;
+  <span class="prop">text-decoration</span>: <span class="val">underline wavy purple</span>;
+  <span class="prop">text-transform</span>: <span class="val">uppercase | lowercase | capitalize</span>;
+}</code></pre>
+            <div class="ejemplo-area">
+                <p class="texto-color">color: #f472b6 (rosa)</p>
+                <p class="texto-align">text-align: center</p>
+                <p class="texto-decoration">text-decoration: underline wavy</p>
+                <p class="texto-transform">text-transform: uppercase</p>
+            </div>
+        </div>
+
+        <div class="propiedad">
+            <h3>text-shadow / letter-spacing</h3>
+            <p class="descripcion">Sombra al texto y espaciado entre caracteres.</p>
+            <pre><code><span class="sel">.titulo</span> {
+  <span class="prop">text-shadow</span>: <span class="val">2px 2px 4px rgba(0,0,0,0.5)</span>;
+  <span class="prop">letter-spacing</span>: <span class="val">2px</span>;
+  <span class="prop">line-height</span>: <span class="val">1.6</span>; <span class="tag">/* Interlineado */</span>
+  <span class="prop">word-spacing</span>: <span class="val">10px</span>;
+}</code></pre>
+            <div class="ejemplo-area">
+                <p class="texto-shadow">Texto con sombra múltiple</p>
+                <p class="texto-spacing">Letter y word spacing ampliado</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FONDOS -->
+    <section id="fondos" class="categoria">
+        <h2 class="categoria-titulo">🎨 Fondos y Color</h2>
+
+        <div class="propiedad">
+            <h3>background-color / background-image</h3>
+            <p class="descripcion">Colores sólidos, degradados e imágenes de fondo.</p>
+            <pre><code><span class="sel">.elemento</span> {
+  <span class="prop">background-color</span>: <span class="val">#3b82f6</span>;
+  <span class="prop">background-image</span>: <span class="val">url('imagen.jpg')</span>;
+  <span class="prop">background-size</span>: <span class="val">cover | contain</span>;
+  <span class="prop">background-position</span>: <span class="val">center</span>;
+  <span class="prop">background-repeat</span>: <span class="val">no-repeat</span>;
+}</code></pre>
+            <div class="ejemplo-area">
+                <div class="fondo-color">background-color: #3b82f6</div>
+                <br>
+                <div class="fondo-gradient">background: linear-gradient(45deg, ...)</div>
+                <br>
+                <div class="fondo-image">background-image con SVG</div>
+            </div>
+        </div>
+
+        <div class="propiedad">
+            <h3>Degradados avanzados</h3>
+            <pre><code><span class="sel">.degradado</span> {
+  <span class="tag">/* Lineal */</span>
+  <span class="prop">background</span>: <span class="val">linear-gradient(45deg, red, blue)</span>;
+  
+  <span class="tag">/* Radial */</span>
+  <span class="prop">background</span>: <span class="val">radial-gradient(circle, yellow, orange)</span>;
+  
+  <span class="tag">/* Múltiples capas */</span>
+  <span class="prop">background</span>: <span class="val">
+    linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url('imagen.jpg')
+  </span>;
+}</code></pre>
+        </div>
+    </section>
+
+    <!-- 4. DISPLAY -->
+    <section id="display" class="categoria">
+        <h2 class="categoria-titulo">🖥️ Display y Visibilidad</h2>
+
+        <div class="propiedad">
+            <h3>display</h3>
+            <p class="descripcion">Define cómo se muestra un elemento. Los más importantes: block, inline, flex, grid, none.</p>
+            <pre><code><span class="sel">.elemento</span> {
+  <span class="prop">display</span>: <span class="val">block</span>; <span class="tag">/* Ocupa todo el ancho */</span>
+  <span class="prop">display</span>: <span class="val">inline</span>; <span class="tag">/* Solo su contenido */</span>
+  <span class="prop">display</span>: <span class="val">inline-block</span>; <span class="tag">/* Mezcla de ambos */</span>
+  <span class="prop">display</span>: <span class="val">none</span>; <span class="tag">/* Oculta el elemento */</span>
+  <span class="prop">display</span>: <span class="val">flex</span>; <span class="tag">/* Flexbox */</span>
+  <span class="prop">display</span>: <span class="val">grid</span>; <span class="tag">/* CSS Grid */</span>
+}</code></pre>
+            <div class="ejemplo-area">
+                <div class="ejemplo-label">display: flex</div>
+                <div class="disp-flex">
+                    <div>1</div>
+                    <div>2</div>
+                    <div>3</div>
+                </div>
+                <br>
+                <div class="ejemplo-label">display: grid (3 columnas)</div>
+                <div class="disp-grid">
+                    <div>1</div>
+                    <div>2</div>
+                    <div>3</div>
+                    <div>4</div>
+                    <div>5</div>
+                    <div>6</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="propiedad">
+            <h3>visibility / opacity</h3>
+            <pre><code><span class="sel">.elemento</span> {
+  <span class="prop">visibility</span>: <span class="val">hidden</span>; <span class="tag">/* Oculto pero ocupa espacio */</span>
+  <span class="prop">opacity</span>: <span class="val">0.5</span>; <span class="tag">/* Transparencia 0-1 */</span>
+}</code></pre>
+        </div>
+    </section>
+
+    <!-- 5. POSICIONAMIENTO -->
+    <section id="posicion" class="categoria">
+        <h2 class="categoria-titulo">📍 Posicionamiento</h2>
+
+        <div class="propiedad">
+            <h3>position</h3>
+            <p class="descripcion">Controla cómo se posiciona un elemento en el documento.</p>
+            <pre><code><span class="sel">.elemento</span> {
+  <span class="prop">position</span>: <span class="val">static</span>; <span class="tag">/* Default, flujo normal */</span>
+  <span class="prop">position</span>: <span class="val">relative</span>; <span class="tag">/* Relativo a su posición */</span>
+  <span class="prop">position</span>: <span class="val">absolute</span>; <span class="tag">/* Relativo al padre posicionado */</span>
+  <span class="prop">position</span>: <span class="val">fixed</span>; <span class="tag">/* Relativo al viewport */</span>
+  <span class="prop">position</span>: <span class="val">sticky</span>; <span class="tag">/* Híbrido relative/fixed */</span>
+  
+  <span class="tag">/* Coordenadas (para relative, absolute, fixed, sticky) */</span>
+  <span class="prop">top</span>: <span class="val">0</span>;
+  <span class="prop">right</span>: <span class="val">0</span>;
+  <span class="prop">bottom</span>: <span class="val">0</span>;
+  <span class="prop">left</span>: <span class="val">0</span>;
+  <span class="prop">z-index</span>: <span class="val">10</span>; <span class="tag">/* Capas (mayor = encima) */</span>
+}</code></pre>
+            <div class="ejemplo-area">
+                <div class="ejemplo-label">position: relative (padre) + absolute (hijo rojo)</div>
+                <div class="pos-relative" style="height: 100px;">
+                    Contenedor relativo
+                    <div class="pos-absolute">Absolute</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FLEXBOX -->
+    <section id="flexbox" class="categoria">
+        <h2 class="categoria-titulo">⚡ Flexbox (Layout Moderno)</h2>
+
+        <div class="propiedad">
+            <h3>Propiedades del Contenedor</h3>
+            <pre><code><span class="sel">.container</span> {
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">flex-direction</span>: <span class="val">row | column | row-reverse</span>;
+  <span class="prop">justify-content</span>: <span class="val">center | space-between | space-around | flex-end</span>;
+  <span class="prop">align-items</span>: <span class="val">center | stretch | flex-start | flex-end</span>;
+  <span class="prop">flex-wrap</span>: <span class="val">wrap | nowrap</span>;
+  <span class="prop">gap</span>: <span class="val">20px</span>; <span class="tag">/* Espacio entre items */</span>
+}</code></pre>
+            <div class="ejemplo-area">
+                <div class="ejemplo-label">justify-content: space-between + align-items: center</div>
+                <div class="flex-demo">
+                    <div class="flex-item">Flex 1</div>
+                    <div class="flex-item">Flex 2 (doble)</div>
+                    <div class="flex-item">Flex 3</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="propiedad">
+            <h3>Propiedades de los Items</h3>
+            <pre><code><span class="sel">.item</span> {
+  <span class="prop">flex</span>: <span class="val">1</span>; <span class="tag">/* flex-grow: 1, flex-shrink: 1, flex-basis: 0% */</span>
+  <span class="prop">flex-grow</span>: <span class="val">2</span>; <span class="tag">/* Ocupa el doble de espacio disponible */</span>
+  <span class="prop">align-self</span>: <span class="val">flex-end</span>; <span class="tag">/* Alineación individual */</span>
+  <span class="prop">order</span>: <span class="val">-1</span>; <span class="tag">/* Cambiar orden (default 0) */</span>
+}</code></pre>
+        </div>
+    </section>
+
+    <!-- 7. GRID -->
+    <section id="grid" class="categoria">
+        <h2 class="categoria-titulo">🔲 CSS Grid (Layouts Complejos)</h2>
+
+        <div class="propiedad">
+            <h3>Grid Template</h3>
+            <pre><code><span class="sel">.grid-container</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="val">1fr 2fr 1fr</span>; <span class="tag">/* 3 columnas */</span>
+  <span class="prop">grid-template-rows</span>: <span class="val">auto 200px</span>; <span class="tag">/* 2 filas */</span>
+  <span class="prop">gap</span>: <span class="val">20px</span>;
+  <span class="tag">/* O en una línea: */</span>
+  <span class="prop">grid-template</span>: <span class="val">"header header" auto "sidebar main" 1fr / 200px 1fr</span>;
+}</code></pre>
+            <div class="ejemplo-area">
+                <div class="grid-demo">
+                    <div class="grid-item">1</div>
+                    <div class="grid-item grid-item-wide">2 (span 2)</div>
+                    <div class="grid-item">3</div>
+                    <div class="grid-item">4</div>
+                    <div class="grid-item">5</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="propiedad">
+            <h3>Grid Items</h3>
+            <pre><code><span class="sel">.grid-item</span> {
+  <span class="prop">grid-column</span>: <span class="val">span 2</span>; <span class="tag">/* Ocupa 2 columnas */</span>
+  <span class="prop">grid-row</span>: <span class="val">1 / 3</span>; <span class="tag">/* De línea 1 a 3 */</span>
+  <span class="prop">grid-area</span>: <span class="val">header</span>; <span class="tag">/* Nombre del área */</span>
+}</code></pre>
+        </div>
+    </section>
+
+    <!-- 8. TRANSFORMACIONES -->
+    <section id="transform" class="categoria">
+        <h2 class="categoria-titulo">🔄 Transformaciones 2D/3D</h2>
+
+        <div class="propiedad">
+            <h3>transform</h3>
+            <p class="descripcion">Rotar, escalar, mover y sesgar elementos.</p>
+            <pre><code><span class="sel">.elemento</span> {
+  <span class="prop">transform</span>: <span class="val">rotate(45deg)</span>;
+  <span class="prop">transform</span>: <span class="val">scale(1.5)</span>; <span class="tag">/* 150% del tamaño */</span>
+  <span class="prop">transform</span>: <span class="val">translateX(100px)</span>; <span class="tag">/* Mover horizontal */</span>
+  <span class="prop">transform</span>: <span class="val">skew(10deg)</span>;
+  <span class="tag">/* Múltiples: */</span>
+  <span class="prop">transform</span>: <span class="val">rotate(45deg) scale(1.2) translate(10px, 20px)</span>;
+}</code></pre>
+            <div class="ejemplo-area">
+                <div class="ejemplo-label">Pasa el mouse sobre las cajas</div>
+                <div class="transform-container">
+                    <div class="box-transform">Rotate</div>
+                    <div class="box-transform" style="transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.3)'" onmouseout="this.style.transform='scale(1)'">Scale</div>
+                    <div class="box-transform" style="transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">Move</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. ANIMACIONES -->
+    <section id="animaciones" class="categoria">
+        <h2 class="categoria-titulo">✨ Animaciones y Transiciones</h2>
+
+        <div class="propiedad">
+            <h3>transition</h3>
+            <p class="descripcion">Transiciones suaves entre estados.</p>
+            <pre><code><span class="sel">.boton</span> {
+  <span class="prop">background</span>: <span class="val">#3b82f6</span>;
+  <span class="prop">transition</span>: <span class="val">all 0.3s ease</span>;
+  <span class="tag">/* o específico: */</span>
+  <span class="prop">transition</span>: <span class="val">background 0.3s, transform 0.2s</span>;
+}
+
+<span class="sel">.boton:hover</span> {
+  <span class="prop">background</span>: <span class="val">#8b5cf6</span>;
+  <span class="prop">transform</span>: <span class="val">scale(1.05)</span>;
+}</code></pre>
+            <div class="ejemplo-area">
+                <button class="btn-transition">Pasa el mouse aquí</button>
+            </div>
+        </div>
+
+        <div class="propiedad">
+            <h3>@keyframes (Animaciones)</h3>
+            <pre><code><span class="sel">@keyframes</span> <span class="val">bounce</span> {
+  <span class="sel">0%, 100%</span> { <span class="prop">transform</span>: <span class="val">translateY(0)</span>; }
+  <span class="sel">50%</span> { <span class="prop">transform</span>: <span class="val">translateY(-20px)</span>; }
+}
+
+<span class="sel">.animado</span> {
+  <span class="prop">animation</span>: <span class="val">bounce 1s infinite</span>;
+  <span class="tag">/* nombre duración iteración */</span>
+}</code></pre>
+            <div class="ejemplo-area">
+                <span class="anim-bounce">Bounce</span>
+                <span style="margin-left: 20px;" class="anim-rotate">↻</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. FUNCIONES CSS -->
+    <section id="funciones" class="categoria">
+        <h2 class="categoria-titulo">🔧 Funciones CSS Importantes</h2>
+
+        <div class="propiedad">
+            <h3>calc()</h3>
+            <p class="descripcion">Cálculos matemáticos con diferentes unidades.</p>
+            <pre><code><span class="sel">.elemento</span> {
+  <span class="prop">width</span>: <span class="val">calc(100% - 40px)</span>;
+  <span class="prop">height</span>: <span class="val">calc(100vh - 60px)</span>;
+  <span class="prop">margin</span>: <span class="val">calc(1rem + 5px)</span>;
+}</code></pre>
+            <div class="ejemplo-area">
+                <div class="func-calc">width: calc(100% - 100px)</div>
+            </div>
+        </div>
+
+        <div class="propiedad">
+            <h3>min() / max() / clamp()</h3>
+            <p class="descripcion">Valores responsivos sin media queries.</p>
+            <pre><code><span class="sel">.elemento</span> {
+  <span class="tag">/* El menor de los dos valores */</span>
+  <span class="prop">width</span>: <span class="val">min(500px, 90%)</span>;
+  
+  <span class="tag">/* El mayor de los dos valores */</span>
+  <span class="prop">font-size</span>: <span class="val">max(2vw, 16px)</span>;
+  
+  <span class="tag">/* Mínimo, preferido, máximo */</span>
+  <span class="prop">font-size</span>: <span class="val">clamp(16px, 5vw, 32px)</span>;
+}</code></pre>
+            <div class="ejemplo-area">
+                <div class="func-minmax">width: min(500px, 90%)</div>
+                <br>
+                <div class="func-clamp">font-size: clamp(16px, 5vw, 32px)</div>
+                <p style="font-size: 0.8rem; color: #64748b; margin-top: 10px;">Redimensiona la ventana para ver cómo cambia el tamaño del texto ↑</p>
+            </div>
+        </div>
+
+        <div class="propiedad">
+            <h3>var() (Variables CSS)</h3>
+            <pre><code><span class="sel">:root</span> {
+  <span class="prop">--color-primario</span>: <span class="val">#3b82f6</span>;
+  <span class="prop">--espaciado</span>: <span class="val">1rem</span>;
+}
+
+<span class="sel">.elemento</span> {
+  <span class="prop">color</span>: <span class="val">var(--color-primario)</span>;
+  <span class="prop">padding</span>: <span class="val">var(--espaciado)</span>;
+  <span class="tag">/* Con fallback: */</span>
+  <span class="prop">background</span>: <span class="val">var(--color-fondo, #fff)</span>;
+}</code></pre>
+        </div>
+
+        <div class="propiedad">
+            <h3>rgb() / rgba() / hsl()</h3>
+            <pre><code><span class="sel">.color</span> {
+  <span class="tag">/* RGB */</span>
+  <span class="prop">color</span>: <span class="val">rgb(255, 0, 0)</span>;
+  <span class="prop">color</span>: <span class="val">rgba(255, 0, 0, 0.5)</span>; <span class="tag">/* con transparencia */</span>
+  
+  <span class="tag">/* HSL (Matiz, Saturación, Luminosidad) */</span>
+  <span class="prop">color</span>: <span class="val">hsl(200, 100%, 50%)</span>;
+  
+  <span class="tag">/* Moderno: espacios de color */</span>
+  <span class="prop">color</span>: <span class="val">color(display-p3 0 1 0)</span>;
+}</code></pre>
+        </div>
+    </section>
+
+    <!-- 11. EFECTOS AVANZADOS -->
+    <section id="efectos" class="categoria">
+        <h2 class="categoria-titulo">💫 Efectos y Filtros</h2>
+
+        <div class="propiedad">
+            <h3>box-shadow</h3>
+            <pre><code><span class="sel">.tarjeta</span> {
+  <span class="prop">box-shadow</span>: <span class="val">
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06)
+  </span>;
+  <span class="tag">/* x-offset y-offset blur spread color */</span>
+}</code></pre>
+            <div class="ejemplo-area">
+                <div class="shadow-box">Sombra suave y elevada</div>
+            </div>
+        </div>
+
+        <div class="propiedad">
+            <h3>filter</h3>
+            <p class="descripcion">Filtros visuales tipo Instagram.</p>
+            <pre><code><span class="sel">.imagen</span> {
+  <span class="prop">filter</span>: <span class="val">blur(5px)</span>;
+  <span class="prop">filter</span>: <span class="val">brightness(150%)</span>;
+  <span class="prop">filter</span>: <span class="val">contrast(200%)</span>;
+  <span class="prop">filter</span>: <span class="val">grayscale(100%)</span>;
+  <span class="prop">filter</span>: <span class="val">sepia(100%)</span>;
+  <span class="prop">filter</span>: <span class="val">drop-shadow(0 0 10px red)</span>;
+}</code></pre>
+            <div class="ejemplo-area">
+                <div class="filter-demo">
+                    <div class="filter-box filter-blur">Blur</div>
+                    <div class="filter-box filter-brightness">Bright</div>
+                    <div class="filter-box filter-contrast">Contrast</div>
+                    <div class="filter-box filter-grayscale">Gray</div>
+                    <div class="filter-box filter-sepia">Sepia</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="propiedad">
+            <h3>backdrop-filter</h3>
+            <p class="descripcion">Efecto cristal (glassmorphism) sobre el fondo.</p>
+            <pre><code><span class="sel">.glass</span> {
+  <span class="prop">background</span>: <span class="val">rgba(255, 255, 255, 0.1)</span>;
+  <span class="prop">backdrop-filter</span>: <span class="val">blur(10px)</span>;
+  <span class="prop">-webkit-backdrop-filter</span>: <span class="val">blur(10px)</span>; <span class="tag">/* Safari */</span>
+}</code></pre>
+        </div>
+    </section>
+
+    <footer style="text-align: center; margin-top: 80px; padding: 40px; color: #64748b; border-top: 1px solid rgba(148, 163, 184, 0.1);">
+        <p>📚 Guía de CSS creada con las mejores prácticas de 2024</p>
+        <p style="margin-top: 10px; font-size: 0.9rem;">Incluye: Flexbox, Grid, Animaciones, Funciones modernas y más</p>
+    </footer>
+
+</body>
+</html>
